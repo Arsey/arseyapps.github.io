@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bender — Terms of Use</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+        :root {
+            --bg: #0C0C0E;
+            --surface: #161619;
+            --border: #2a2a30;
+            --text: #e4e4e7;
+            --text-muted: #8b8b94;
+            --accent: #3b82f6;
+            --accent-dim: rgba(59, 130, 246, 0.08);
+            --accent-border: rgba(59, 130, 246, 0.15);
+        }
+
+        html { font-size: 16px; }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            z-index: 9999;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 80px 24px 120px;
+        }
+
+        .hero {
+            margin-bottom: 72px;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero .updated {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 480px;
+            margin-top: 12px;
+        }
+
+        section {
+            margin-bottom: 48px;
+        }
+
+        section h2 {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            line-height: 1.65;
+        }
+
+        section p:last-child {
+            margin-bottom: 0;
+        }
+
+        section p strong {
+            color: var(--text);
+        }
+
+        .data-grid {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .data-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .data-item .icon {
+            flex-shrink: 0;
+            margin-top: 2px;
+            font-size: 0.85rem;
+        }
+
+        .data-item .icon.read { color: var(--accent); }
+        .data-item .icon.write { color: #f59e0b; }
+        .data-item .icon.check { color: #22c55e; }
+        .data-item .icon.none { color: #ef4444; }
+
+        .highlight-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 16px 0;
+        }
+
+        .highlight-box p {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .contact-card p {
+            margin-bottom: 20px;
+        }
+
+        .contact-card a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 10px 20px;
+            border-radius: 8px;
+            background: var(--accent-dim);
+            border: 1px solid var(--accent-border);
+            transition: all 0.2s ease;
+        }
+
+        .contact-card a:hover {
+            background: rgba(59, 130, 246, 0.14);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .contact-card a svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        footer span, footer a {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 48px 20px 80px; }
+            .hero h1 { font-size: 1.6rem; }
+            .hero { margin-bottom: 56px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain"></div>
+
+    <div class="container">
+        <header class="hero">
+            <h1>Bender Terms of Use</h1>
+            <div class="updated">Last updated: November 28, 2026</div>
+            <p>Bender is a private tool used only by its owner for his own accounts. These terms exist because the bank-access provider asks every application for them.</p>
+        </header>
+
+        
+        <section>
+            <h2>Use</h2>
+            <p>Personal, non-commercial use by the owner only. No service is offered to other people, and no one else may connect accounts.</p>
+        </section>
+
+        <section>
+            <h2>Read-only</h2>
+            <p>Bender only reads account information the owner has approved. It never initiates payments.</p>
+        </section>
+
+        <section>
+            <h2>No Warranty</h2>
+            <p>Provided as is, for the owner's own use.</p>
+        </section>
+
+        <section>
+            <h2>Contact</h2>
+            <div class="contact-card"><p>Questions?</p><a href="https://github.com/Arsey" target="_blank" rel="noopener">Contact via GitHub</a></div>
+        </section>
+
+        <footer>
+            <span>&copy; 2026 Bender</span>
+            <a href="bender_privacy.html">Privacy</a>
+            <a href="bender_terms.html">Terms</a>
+        </footer>
+    </div>
+</body>
+</html>
